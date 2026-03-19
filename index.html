@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Spare Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="header">
+    SPARE MANAGEMENT SYSTEM
+  </div>
+
+  <div class="top-bar">
+    <input type="text" id="searchInput" placeholder="Search" onkeyup="searchCategory()">
+    <h3 id="welcomeText"></h3>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <table>
+    <tr>
+      <th>S.No</th>
+      <th>Category</th>
+      <th>Part No</th>
+      <th>Description</th>
+      <th>Location</th>
+      <th>Status</th>
+      <th>Take</th>
+      <th>Return</th>
+    </tr>
+
+    <!-- Row 1 -->
+    <tr>
+      <td>1</td>
+      <td>Connectors</td>
+      <td>R191.553.000</td>
+      <td>Cable Ties</td>
+      <td>Rack A</td>
+      <td class="status">Available</td>
+      <td><button onclick="takeTool(this)">Take</button></td>
+      <td><button onclick="returnTool(this)" disabled>Return</button></td>
+    </tr>
+
+    <!-- Row 2 -->
+    <tr>
+      <td>2</td>
+      <td>Pins / Probes</td>
+      <td>HSS-118-0022</td>
+      <td>Probe Tip</td>
+      <td>Rack B</td>
+      <td class="status">Available</td>
+      <td><button onclick="takeTool(this)">Take</button></td>
+      <td><button onclick="returnTool(this)" disabled>Return</button></td>
+    </tr>
+
+    <!-- Row 3 -->
+    <tr>
+      <td>3</td>
+      <td>RF Cables</td>
+      <td>14554-100m-LMR</td>
+      <td>GPS Antenna Cable</td>
+      <td>Rack C</td>
+      <td class="status">Available</td>
+      <td><button onclick="takeTool(this)">Take</button></td>
+      <td><button onclick="returnTool(this)" disabled>Return</button></td>
+    </tr>
+
+    <!-- Row 4 -->
+    <tr>
+      <td>4</td>
+      <td>Adapters</td>
+      <td>SF5384BB TRX</td>
+      <td>Control Board</td>
+      <td>Rack D</td>
+      <td class="status">Available</td>
+      <td><button onclick="takeTool(this)">Take</button></td>
+      <td><button onclick="returnTool(this)" disabled>Return</button></td>
+    </tr>
+
+  </table>
+
+<script>
+
+// Load employee details
+window.onload = function () {
+  let empId = localStorage.getItem("empId");
+  let empName = localStorage.getItem("empName");
+
+  if (!empId) {
+    window.location.href = "login.html";
+  }
+
+  document.getElementById("welcomeText").innerText =
+    "Welcome " + empName + " (" + empId + ")";
+};
+
+
+// Take tool
+function takeTool(btn) {
+  let row = btn.closest("tr");
+
+  row.querySelector(".status").innerText = "Taken";
+  row.querySelector(".status").style.color = "red";
+
+  btn.disabled = true;
+  row.cells[7].querySelector("button").disabled = false;
+
+  let empId = localStorage.getItem("empId");
+
+  setTimeout(() => {
+    alert("Tool not returned!\nEmployee: " + empId);
+  }, 10000);
+}
+
+
+// Return tool
+function returnTool(btn) {
+  let row = btn.closest("tr");
+
+  row.querySelector(".status").innerText = "Available";
+  row.querySelector(".status").style.color = "green";
+
+  btn.disabled = true;
+  row.cells[6].querySelector("button").disabled = false;
+
+  alert("Tool Returned Successfully");
+}
+
+
+// Logout
+function logout() {
+  localStorage.clear();
+  window.location.href = "login.html";
+}
+
+
+// Search
+function searchCategory() {
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let rows = document.querySelectorAll("table tr");
+
+  rows.forEach((row, index) => {
+    if (index === 0) return;
+
+    let text = row.innerText.toLowerCase();
+    row.style.display = text.includes(input) ? "" : "none";
+  });
+}
+
+</script>
+
+</body>
+</html>

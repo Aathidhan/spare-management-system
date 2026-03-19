@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+  <div class="login-box">
+    <h2>Login</h2>
+
+    <input type="text" id="empId" placeholder="Employee ID"><br>
+    <input type="text" id="empName" placeholder="Employee Name"><br>
+
+    <button onclick="login()">Login</button>
+  </div>
+
+  <script>
+    function login() {
+      let id = document.getElementById("empId").value;
+      let name = document.getElementById("empName").value;
+
+      if (!id || !name) {
+        alert("Please enter all details");
+        return;
+      }
+
+      localStorage.setItem("empId", id);
+      localStorage.setItem("empName", name);
+
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>
